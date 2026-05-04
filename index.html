@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be동사 매칭 게임 | Match the Be Verb</title>
+  <meta name="description" content="영어 be동사를 주어와 매칭하는 인터랙티브 학습 게임입니다. 현재형, 과거형, 부정문 등 190문제를 챕터별로 풀어보세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Chapter Select Screen -->
+    <div id="screen-chapters" class="screen active">
+      <header class="main-header">
+        <div class="header-glow"></div>
+        <h1>Be동사 매칭 게임</h1>
+        <p class="subtitle">주어에 알맞은 be동사를 매칭하세요!</p>
+      </header>
+      <div id="chapter-grid" class="chapter-grid"></div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="screen-game" class="screen">
+      <div class="game-header">
+        <button id="btn-back" class="btn-icon" aria-label="뒤로가기">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="game-title-area">
+          <h2 id="game-chapter-title">Chapter 1</h2>
+          <p id="game-chapter-desc" class="chapter-desc-sub"></p>
+        </div>
+        <div class="game-stats">
+          <span id="stat-matched" class="stat-badge">0/10</span>
+        </div>
+      </div>
+      <div id="game-board" class="game-board">
+        <div id="col-subjects" class="match-column subjects-col"></div>
+        <svg id="lines-svg" class="lines-svg"></svg>
+        <div id="col-answers" class="match-column answers-col"></div>
+      </div>
+      <div class="game-actions">
+        <button id="btn-check" class="btn-primary" disabled>정답 확인</button>
+        <button id="btn-reset" class="btn-secondary">초기화</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="screen-result" class="screen">
+      <div class="result-card">
+        <div id="result-icon" class="result-icon">🎉</div>
+        <h2 id="result-title">결과</h2>
+        <p id="result-score" class="result-score"></p>
+        <div id="result-details" class="result-details"></div>
+        <div class="result-actions">
+          <button id="btn-retry-wrong" class="btn-primary" style="display:none">오답만 다시 풀기</button>
+          <button id="btn-retry-all" class="btn-secondary">다시 풀기</button>
+          <button id="btn-to-chapters" class="btn-secondary">챕터 선택</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
